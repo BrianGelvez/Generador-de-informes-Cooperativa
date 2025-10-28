@@ -10,6 +10,7 @@ export type TechnicalReportFormData = {
   ruta: string
   cuenta: string
   titular: string
+  numeroTitular?: string
   numeroMedidor: string
   estadoMedidor: string
   direccion: string
@@ -18,6 +19,7 @@ export type TechnicalReportFormData = {
   tecnicoResponsable: string
   // Optional extended fields to support list sections if needed later
   zona?: string
+  cuentasTitular?: string[]
   usuariosPendientes?: Array<{
     nombre: string
     numeroMedidor: string

@@ -19,12 +19,14 @@ const reportSchema = z.object({
   ruta: z.string().min(1, "La ruta es requerida"),
   cuenta: z.string().min(1, "La cuenta es requerida"),
   titular: z.string().min(1, "El titular es requerido"),
+  numeroTitular: z.string().min(1, "El N° de titular es requerido"),
   numeroMedidor: z.string().min(1, "El número de medidor es requerido"),
   estadoMedidor: z.string().min(1, "El estado del medidor es requerido"),
   direccion: z.string().min(1, "La dirección es requerida"),
   observacion: z.string().min(10, "La observación debe tener al menos 10 caracteres"),
   accionRecomendada: z.string().min(1, "La acción recomendada es requerida"),
   tecnicoResponsable: z.string().min(1, "El técnico responsable es requerido"),
+  cuentasTitular: z.string().optional(), // coma separada
 })
 
 type ReportFormData = z.infer<typeof reportSchema>
@@ -39,12 +41,14 @@ export default function ReportForm() {
       ruta: "",
       cuenta: "",
       titular: "",
+      numeroTitular: "",
       numeroMedidor: "",
       estadoMedidor: "",
       direccion: "",
       observacion: "",
       accionRecomendada: "",
       tecnicoResponsable: "",
+      cuentasTitular: "",
     },
   })
 
@@ -55,12 +59,14 @@ export default function ReportForm() {
         ruta: data.ruta,
         cuenta: data.cuenta,
         titular: data.titular,
+        numeroTitular: data.numeroTitular,
         numeroMedidor: data.numeroMedidor,
         estadoMedidor: data.estadoMedidor,
         direccion: data.direccion,
         observacion: data.observacion,
         accionRecomendada: data.accionRecomendada,
         tecnicoResponsable: data.tecnicoResponsable,
+        cuentasTitular: (data.cuentasTitular || "").split(',').map(s => s.trim()).filter(Boolean),
       })
       toast({
         title: "📄 PDF generado",
@@ -119,12 +125,14 @@ export default function ReportForm() {
         ruta: data.ruta,
         cuenta: data.cuenta,
         titular: data.titular,
+        numeroTitular: data.numeroTitular,
         numeroMedidor: data.numeroMedidor,
         estadoMedidor: data.estadoMedidor,
         direccion: data.direccion,
         observacion: data.observacion,
         accionRecomendada: data.accionRecomendada,
         tecnicoResponsable: data.tecnicoResponsable,
+        cuentasTitular: (data.cuentasTitular || "").split(',').map(s => s.trim()).filter(Boolean),
       }, { advanced: true, aiDraft: draft })
       toast({
         title: "🤖 Informe mejorado",
@@ -242,6 +250,48 @@ export default function ReportForm() {
             )}
             />
           </motion.div>
+
+          {/* N° de titular y Cuentas del titular */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <motion.div variants={itemVariants}>
+              <FormField
+              control={form.control}
+              name="numeroTitular"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-white font-semibold">N° de titular</FormLabel>
+                  <FormControl>
+                      <Input
+                      placeholder="Ej: 2779"
+                      {...field}
+                        className={`rounded-md bg-white text-gray-900 placeholder:text-gray-500 ${focusRing}`}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+              />
+            </motion.div>
+            <motion.div variants={itemVariants}>
+              <FormField
+              control={form.control}
+              name="cuentasTitular"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-white font-semibold">Cuentas del titular (separadas por coma)</FormLabel>
+                  <FormControl>
+                      <Input
+                      placeholder="Ej: 5436, 7789, 8810"
+                      {...field}
+                        className={`rounded-md bg-white text-gray-900 placeholder:text-gray-500 ${focusRing}`}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+              />
+            </motion.div>
+          </div>
 
           {/* Número de Medidor and Estado */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -405,12 +455,14 @@ export default function ReportForm() {
                       ruta: data.ruta,
                       cuenta: data.cuenta,
                       titular: data.titular,
+                      numeroTitular: data.numeroTitular,
                       numeroMedidor: data.numeroMedidor,
                       estadoMedidor: data.estadoMedidor,
                       direccion: data.direccion,
                       observacion: data.observacion,
                       accionRecomendada: data.accionRecomendada,
                       tecnicoResponsable: data.tecnicoResponsable,
+                      cuentasTitular: (data.cuentasTitular || "").split(',').map(s => s.trim()).filter(Boolean),
                     }, { withLogo: true, printFriendly: true })
                   }}
                   className="w-full bg-[#007A3D] hover:bg-[#005C2C] text-white font-semibold px-6 py-6 rounded-md shadow-md transition-all"

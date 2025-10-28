@@ -195,6 +195,19 @@ export async function generateTechnicalReportPDF(formData: TechnicalReportFormDa
   cursorY = addKeyValueLine(doc, "Fecha", fecha, PAGE.marginLeft, cursorY, usableWidth)
   cursorY = addKeyValueLine(doc, "Responsable", responsable, PAGE.marginLeft, cursorY, usableWidth)
 
+  // Datos del suministro
+  cursorY = addSectionTitle(doc, "Datos del suministro", PAGE.marginLeft, cursorY + PAGE.lineHeight * 0.6)
+  cursorY = addKeyValueLine(doc, "Ruta", String(formData.ruta || "N/D"), PAGE.marginLeft, cursorY, usableWidth)
+  cursorY = addKeyValueLine(doc, "Cuenta del usuario", String(formData.cuenta || "N/D"), PAGE.marginLeft, cursorY, usableWidth)
+  cursorY = addKeyValueLine(doc, "Titular", String(formData.titular || "N/D"), PAGE.marginLeft, cursorY, usableWidth)
+  if (formData.numeroTitular) {
+    cursorY = addKeyValueLine(doc, "N° de titular", String(formData.numeroTitular), PAGE.marginLeft, cursorY, usableWidth)
+  }
+  cursorY = addKeyValueLine(doc, "N° de medidor", String(formData.numeroMedidor || "N/D"), PAGE.marginLeft, cursorY, usableWidth)
+  if (formData.cuentasTitular && formData.cuentasTitular.length > 0) {
+    cursorY = addKeyValueLine(doc, "Otras cuentas del titular", formData.cuentasTitular.join(", "), PAGE.marginLeft, cursorY, usableWidth)
+  }
+
   // Section: Datos Generales
   cursorY = addSectionTitle(doc, "Datos Generales", PAGE.marginLeft, cursorY + PAGE.lineHeight * 0.6)
   const zona = formData.zona || formData.ruta || "N/D"
